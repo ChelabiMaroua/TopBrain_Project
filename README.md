@@ -12,8 +12,6 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Dataset](https://img.shields.io/badge/dataset-TopBrain%20%2F%20MICCAI%202025-f7a1c4?style=flat-square)
 
-<img src="docs/figures/3Darteries.png" width="85%"/>
-
 </div>
 
 This repository presents a research pipeline for semantic segmentation of brain vessels from 3D CTA images using deep learning, with a focus on the impact of integrating a NoSQL database (MongoDB) into the data and model pipeline. The project compares several model architectures (including hierarchical segmentation) and shows that a structured database for data management and ETL improves the performance and reproducibility of AI models in medical imaging.
@@ -46,8 +44,6 @@ Segmenting brain vessels is difficult because of:
 - Patch-based 3D training (PyTorch / MONAI), foreground oversampling and DiceCE loss
 - A 3-stage hierarchical SwinUNETR cascade: binary vessels → 7 vascular families → 41 fine classes, with inter-stage weight transfer
 
-<div align="center"><img src="docs/figures/pipeline_hierarchique.png" width="90%"/></div>
-
 ## 📊 Results
 
 **Binary foreground segmentation, 5-fold cross-validation (mean ± std):**
@@ -64,19 +60,7 @@ Segmenting brain vessels is difficult because of:
 | nnU-Net | Polygons | 0.58 ± 0.05 | 0.48 ± 0.04 | 0.53 ± 0.05 |
 | **nnU-Net** | **Binary** | **0.68 ± 0.03** | **0.57 ± 0.03** | **0.63 ± 0.03** |
 
-<div align="center"><img src="docs/figures/comparaison_finale.png" width="85%"/></div>
-
 **Hierarchical stage 2 (vascular families), fold 2 validation, 96-slice model:** mean Dice FG 0.292 ± 0.038; vertebro-basilar 0.807 ± 0.044; carotids 0.267 ± 0.059. Small families (MCA, ACA, PCA, communicating arteries) stay below 0.05, which is the main limitation of this work.
-
-## 🖼️ Visual Outputs
-
-<div align="center">
-<img src="docs/figures/fig_vues_groupes_en.png" width="95%"/>
-<br/><sub>Segmentation by anatomical group (axial, coronal, sagittal views)</sub>
-<br/><br/>
-<img src="docs/figures/KPI1.png" width="55%"/>
-<br/><sub>Data loading time per epoch for the three storage strategies (log scale)</sub>
-</div>
 
 ## Reproducibility
 
@@ -109,7 +93,7 @@ TopBrain_Project/
 |- diagnose_level1_families.py
 |- diagnose_level2_fine.py
 |- results/               # Diagnostics and run reports
-|- docs/                  # Method notes, experiment documentation, figures
+|- docs/                  # Method notes and experiment documentation
 ```
 
 ## Tech Stack
